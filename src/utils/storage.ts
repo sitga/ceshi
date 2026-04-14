@@ -15,8 +15,13 @@ export const removeToken = (): void => {
 }
 
 export const getUser = (): any => {
-  const user = localStorage.getItem(USER_KEY)
-  return user ? JSON.parse(user) : null
+  try {
+    const user = localStorage.getItem(USER_KEY)
+    return user ? JSON.parse(user) : null
+  } catch {
+    removeUser()
+    return null
+  }
 }
 
 export const setUser = (user: any): void => {
@@ -28,8 +33,12 @@ export const removeUser = (): void => {
 }
 
 export const getSettings = (): any => {
-  const settings = localStorage.getItem(SETTINGS_KEY)
-  return settings ? JSON.parse(settings) : null
+  try {
+    const settings = localStorage.getItem(SETTINGS_KEY)
+    return settings ? JSON.parse(settings) : null
+  } catch {
+    return null
+  }
 }
 
 export const setSettings = (settings: any): void => {
