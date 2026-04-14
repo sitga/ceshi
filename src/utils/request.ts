@@ -5,9 +5,9 @@ import { getToken, removeToken, removeUser } from './storage'
 import router from '@/router'
 import { mockService } from '@/mock/mock-service'
 
-const MOCK_ENABLED = true
+export const MOCK_ENABLED = true
 
-const service: AxiosInstance = axios.create({
+export const service: AxiosInstance = axios.create({
   baseURL: import.meta.env.VITE_API_PREFIX || '/api',
   timeout: 15000,
   headers: {
