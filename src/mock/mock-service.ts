@@ -31,27 +31,26 @@ const delay = (ms = 300) => new Promise(resolve => setTimeout(resolve, ms))
 
 export const mockService = async (url: string, method: string, data?: any, params?: any) => {
   await delay()
-  
+
   if (url === '/login' && method === 'POST') {
     const user = mockUsers.find(u => u.username === data.username && u.password === data.password)
     if (user) {
       return {
-        code: 200,
-        message: '登录成功',
-        data: {
-          token: `mock-token-${user.id}-${Date.now()}`,
-          userInfo: { id: user.id, username: user.username, nickname: user.nickname, avatar: user.avatar, roles: user.roles, permissions: user.permissions }
-        }
+        token: `mock-token-${user.id}-${Date.now()}`,
+        userInfo: { id: user.id, username: user.username, nickname: user.nickname, avatar: user.avatar, roles: user.roles, permissions: user.permissions }
       }
     }
-    return { code: 400, message: '用户名或密码错误', data: null }
+    throw new Error('用户名或密码错误')
   }
 
   if (url === '/user/info' && method === 'GET') {
     return {
-      code: 200,
-      message: '获取成功',
-      data: mockUsers[0]
+      id: mockUsers[0].id,
+      username: mockUsers[0].username,
+      nickname: mockUsers[0].nickname,
+      avatar: mockUsers[0].avatar,
+      roles: mockUsers[0].roles,
+      permissions: mockUsers[0].permissions
     }
   }
 
@@ -63,49 +62,41 @@ export const mockService = async (url: string, method: string, data?: any, param
     }
     const start = (page - 1) * pageSize
     return {
-      code: 200,
-      message: '获取成功',
-      data: {
-        list: list.slice(start, start + pageSize),
-        total: list.length,
-        page: Number(page),
-        pageSize: Number(pageSize)
-      }
+      list: list.slice(start, start + pageSize),
+      total: list.length,
+      page: Number(page),
+      pageSize: Number(pageSize)
     }
   }
 
   if (url === '/user' && method === 'POST') {
-    return { code: 200, message: '创建成功', data: null }
+    return null
   }
 
   if (url.startsWith('/user/') && method === 'PUT') {
-    return { code: 200, message: '更新成功', data: null }
+    return null
   }
 
   if (url.startsWith('/user/') && method === 'DELETE') {
-    return { code: 200, message: '删除成功', data: null }
+    return null
   }
 
   if (url === '/role/list' && method === 'GET') {
-    return { code: 200, message: '获取成功', data: { list: mockRoleList, total: mockRoleList.length } }
+    return { list: mockRoleList, total: mockRoleList.length }
   }
 
   if (url === '/menu/list' && method === 'GET') {
-    return { code: 200, message: '获取成功', data: mockMenuList }
+    return mockMenuList
   }
 
   if (url === '/dashboard/statistics' && method === 'GET') {
     return {
-      code: 200,
-      message: '获取成功',
-      data: {
-        userCount: 12580,
-        orderCount: 8846,
-        salesAmount: 982350,
-        visitCount: 156800
-      }
+      userCount: 12580,
+      orderCount: 8846,
+      salesAmount: 982350,
+      visitCount: 156800
     }
   }
 
-  return { code: 200, message: 'success', data: null }
+  return null
 }

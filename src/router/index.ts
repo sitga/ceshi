@@ -84,15 +84,19 @@ router.beforeEach(async (to, from, next) => {
     if (to.path === '/login') {
       next('/dashboard')
     } else {
-      if (!userStore.userInfo) {
+      let userInfo = userStore.userInfo
+      if (!userInfo) {
         try {
           await userStore.getUserInfo()
-          permissionStore.generateRoutes(userStore.userInfo?.roles || [])
+          userInfo = userStore.userInfo
         } catch {
           userStore.logout()
           next('/login')
           return
         }
+      }
+      if (userInfo) {
+        permissionStore.generateRoutes(userInfo.roles)
       }
       next()
     }

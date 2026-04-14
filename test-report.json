@@ -1,0 +1,947 @@
+{
+  "timestamp": "2026-04-14T05:46:17.870Z",
+  "projectRoot": "D:\\sanqi\\qiyesecs3\\glm\\ceshi",
+  "summary": {
+    "totalTests": 31,
+    "passed": 21,
+    "failed": 10,
+    "warnings": 10
+  },
+  "sections": [
+    {
+      "name": "Code Quality & Engineering Standards",
+      "passed": false,
+      "tests": [
+        {
+          "name": "TypeScript Configuration",
+          "passed": false,
+          "message": "Issues found: Invalid JSON in tsconfig: Expected double-quoted property name in JSON at position 277 (line 11 column 5)",
+          "details": [
+            "Invalid JSON in tsconfig: Expected double-quoted property name in JSON at position 277 (line 11 column 5)"
+          ]
+        },
+        {
+          "name": "Project Structure",
+          "passed": false,
+          "message": "Structure check: ✓ src, ✓ router, ✓ store, ✓ tests",
+          "details": {
+            "hasSrc": true,
+            "hasApi": true,
+            "hasComponents": false,
+            "hasLayouts": true,
+            "hasRouter": true,
+            "hasStore": true,
+            "hasStyles": true,
+            "hasTypes": true,
+            "hasUtils": true,
+            "hasViews": true,
+            "hasTests": true,
+            "issues": [
+              "Missing components directory - consider creating reusable components"
+            ]
+          }
+        },
+        {
+          "name": "Path Aliases",
+          "passed": false,
+          "message": "Issues: Failed to parse tsconfig.app.json",
+          "details": [
+            "@ -> src"
+          ]
+        },
+        {
+          "name": "Type Definitions",
+          "passed": true,
+          "message": "1 type files checked, 0 errors, 0 warnings",
+          "details": {
+            "errors": [],
+            "warnings": []
+          }
+        },
+        {
+          "name": "Vue Components TypeScript",
+          "passed": true,
+          "message": "12 Vue files checked, 0 errors, 3 warnings",
+          "details": {
+            "errors": [],
+            "warnings": [
+              {
+                "line": 55,
+                "column": 28,
+                "message": "Avoid using \"any\" type in Vue component",
+                "code": "NO_ANY"
+              },
+              {
+                "line": 138,
+                "column": 24,
+                "message": "Avoid using \"any\" type in Vue component",
+                "code": "NO_ANY"
+              },
+              {
+                "line": 144,
+                "column": 26,
+                "message": "Avoid using \"any\" type in Vue component",
+                "code": "NO_ANY"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Prettier Configuration",
+          "passed": true,
+          "message": "Config found with 7 settings",
+          "details": {
+            "semi": false,
+            "singleQuote": true,
+            "tabWidth": 2,
+            "trailingComma": "none",
+            "printWidth": 100,
+            "bracketSpacing": true,
+            "arrowParens": "avoid"
+          }
+        },
+        {
+          "name": "ESLint Configuration",
+          "passed": true,
+          "message": "ESLint configured with 8 custom rules",
+          "details": {
+            "rules": [
+              "prettier/prettier",
+              "error",
+              "vue/multi-word-component-names",
+              "off",
+              "vue/no-v-html",
+              "off",
+              "warn",
+              "warn"
+            ],
+            "issues": []
+          }
+        },
+        {
+          "name": "Naming Conventions",
+          "passed": false,
+          "message": "PascalCase: 4, kebab-case: 6, camelCase: 0",
+          "details": {
+            "kebabCase": 6,
+            "PascalCase": 4,
+            "camelCase": 0,
+            "other": 2
+          }
+        },
+        {
+          "name": "EditorConfig",
+          "passed": false,
+          "message": "No EditorConfig file found",
+          "details": [
+            "No .editorconfig file found"
+          ]
+        }
+      ],
+      "issues": [
+        "Invalid JSON in tsconfig: Expected double-quoted property name in JSON at position 277 (line 11 column 5)",
+        "Missing components directory - consider creating reusable components"
+      ],
+      "recommendations": [
+        "Add tests directory for better code quality"
+      ]
+    },
+    {
+      "name": "Build & Configuration",
+      "passed": true,
+      "tests": [
+        {
+          "name": "Package.json",
+          "passed": true,
+          "message": "Scripts: 3 configured",
+          "details": {
+            "scripts": [
+              "dev: vite",
+              "build: vue-tsc -b && vite build",
+              "preview: vite preview"
+            ],
+            "issues": []
+          }
+        },
+        {
+          "name": "Vite Configuration",
+          "passed": true,
+          "message": "Vite config is properly configured",
+          "details": []
+        },
+        {
+          "name": "Environment Files",
+          "passed": true,
+          "message": "2 environment files found",
+          "details": [
+            {
+              "name": ".env.development",
+              "variables": [
+                "VITE_PORT",
+                "VITE_API_PREFIX",
+                "VITE_API_URL",
+                "VITE_TITLE"
+              ],
+              "missing": []
+            },
+            {
+              "name": ".env.production",
+              "variables": [
+                "VITE_PORT",
+                "VITE_API_PREFIX",
+                "VITE_API_URL",
+                "VITE_TITLE"
+              ],
+              "missing": []
+            }
+          ]
+        },
+        {
+          "name": "Route Lazy Loading",
+          "passed": true,
+          "message": "8 lazy-loaded routes detected",
+          "details": [
+            "@/layouts/index.vue",
+            "@/views/login/index.vue",
+            "@/views/error/404.vue",
+            "@/views/error/403.vue",
+            "@/views/dashboard/index.vue",
+            "@/views/system/user/index.vue",
+            "@/views/system/role/index.vue",
+            "@/views/system/menu/index.vue"
+          ]
+        },
+        {
+          "name": "Vite Optimizations",
+          "passed": false,
+          "message": "2 optimizations detected",
+          "details": {
+            "optimizations": [
+              "Consider adding manualChunks for better caching",
+              "Default minification enabled"
+            ],
+            "issues": [
+              "No manual chunk splitting configured",
+              "No rollup options configured"
+            ]
+          }
+        },
+        {
+          "name": "Bundle Size Analysis",
+          "passed": true,
+          "message": "Total size: 877.84 KB",
+          "details": {
+            "totalSize": "877.84 KB",
+            "largeAssets": [],
+            "recommendations": []
+          }
+        },
+        {
+          "name": "Source Maps",
+          "passed": true,
+          "message": "Source maps not generated (recommended for production debugging)",
+          "details": []
+        }
+      ],
+      "issues": [],
+      "recommendations": [
+        "No manual chunk splitting configured",
+        "No rollup options configured"
+      ]
+    },
+    {
+      "name": "Multi-platform Compatibility",
+      "passed": false,
+      "tests": [
+        {
+          "name": "Responsive Layout",
+          "passed": false,
+          "message": "22 viewports tested, 8 with issues",
+          "details": {
+            "desktop": 8,
+            "tablet": 6,
+            "mobile": 8,
+            "issues": [
+              {
+                "viewport": "iPhone 14 Pro Max",
+                "issues": [
+                  {
+                    "viewport": "430px",
+                    "element": "Sidebar",
+                    "issue": "Sidebar should collapse or hide on mobile devices",
+                    "severity": "warning",
+                    "suggestion": "Implement drawer/modal pattern for mobile sidebar"
+                  },
+                  {
+                    "viewport": "430px",
+                    "element": "Tables",
+                    "issue": "Tables may overflow on small screens",
+                    "severity": "critical",
+                    "suggestion": "Implement horizontal scroll wrapper or card layout for mobile"
+                  },
+                  {
+                    "viewport": "430px",
+                    "element": "Forms",
+                    "issue": "Form labels and inputs may not fit properly",
+                    "severity": "warning",
+                    "suggestion": "Use stacked layout for forms on mobile devices"
+                  }
+                ]
+              },
+              {
+                "viewport": "iPhone 14 Pro",
+                "issues": [
+                  {
+                    "viewport": "393px",
+                    "element": "Sidebar",
+                    "issue": "Sidebar should collapse or hide on mobile devices",
+                    "severity": "warning",
+                    "suggestion": "Implement drawer/modal pattern for mobile sidebar"
+                  },
+                  {
+                    "viewport": "393px",
+                    "element": "Tables",
+                    "issue": "Tables may overflow on small screens",
+                    "severity": "critical",
+                    "suggestion": "Implement horizontal scroll wrapper or card layout for mobile"
+                  },
+                  {
+                    "viewport": "393px",
+                    "element": "Forms",
+                    "issue": "Form labels and inputs may not fit properly",
+                    "severity": "warning",
+                    "suggestion": "Use stacked layout for forms on mobile devices"
+                  }
+                ]
+              },
+              {
+                "viewport": "iPhone 14",
+                "issues": [
+                  {
+                    "viewport": "390px",
+                    "element": "Sidebar",
+                    "issue": "Sidebar should collapse or hide on mobile devices",
+                    "severity": "warning",
+                    "suggestion": "Implement drawer/modal pattern for mobile sidebar"
+                  },
+                  {
+                    "viewport": "390px",
+                    "element": "Tables",
+                    "issue": "Tables may overflow on small screens",
+                    "severity": "critical",
+                    "suggestion": "Implement horizontal scroll wrapper or card layout for mobile"
+                  },
+                  {
+                    "viewport": "390px",
+                    "element": "Forms",
+                    "issue": "Form labels and inputs may not fit properly",
+                    "severity": "warning",
+                    "suggestion": "Use stacked layout for forms on mobile devices"
+                  }
+                ]
+              },
+              {
+                "viewport": "iPhone SE",
+                "issues": [
+                  {
+                    "viewport": "375px",
+                    "element": "Sidebar",
+                    "issue": "Sidebar should collapse or hide on mobile devices",
+                    "severity": "warning",
+                    "suggestion": "Implement drawer/modal pattern for mobile sidebar"
+                  },
+                  {
+                    "viewport": "375px",
+                    "element": "Tables",
+                    "issue": "Tables may overflow on small screens",
+                    "severity": "critical",
+                    "suggestion": "Implement horizontal scroll wrapper or card layout for mobile"
+                  },
+                  {
+                    "viewport": "375px",
+                    "element": "Forms",
+                    "issue": "Form labels and inputs may not fit properly",
+                    "severity": "warning",
+                    "suggestion": "Use stacked layout for forms on mobile devices"
+                  }
+                ]
+              },
+              {
+                "viewport": "Pixel 7 Pro",
+                "issues": [
+                  {
+                    "viewport": "412px",
+                    "element": "Sidebar",
+                    "issue": "Sidebar should collapse or hide on mobile devices",
+                    "severity": "warning",
+                    "suggestion": "Implement drawer/modal pattern for mobile sidebar"
+                  },
+                  {
+                    "viewport": "412px",
+                    "element": "Tables",
+                    "issue": "Tables may overflow on small screens",
+                    "severity": "critical",
+                    "suggestion": "Implement horizontal scroll wrapper or card layout for mobile"
+                  },
+                  {
+                    "viewport": "412px",
+                    "element": "Forms",
+                    "issue": "Form labels and inputs may not fit properly",
+                    "severity": "warning",
+                    "suggestion": "Use stacked layout for forms on mobile devices"
+                  }
+                ]
+              },
+              {
+                "viewport": "Pixel 7",
+                "issues": [
+                  {
+                    "viewport": "412px",
+                    "element": "Sidebar",
+                    "issue": "Sidebar should collapse or hide on mobile devices",
+                    "severity": "warning",
+                    "suggestion": "Implement drawer/modal pattern for mobile sidebar"
+                  },
+                  {
+                    "viewport": "412px",
+                    "element": "Tables",
+                    "issue": "Tables may overflow on small screens",
+                    "severity": "critical",
+                    "suggestion": "Implement horizontal scroll wrapper or card layout for mobile"
+                  },
+                  {
+                    "viewport": "412px",
+                    "element": "Forms",
+                    "issue": "Form labels and inputs may not fit properly",
+                    "severity": "warning",
+                    "suggestion": "Use stacked layout for forms on mobile devices"
+                  }
+                ]
+              },
+              {
+                "viewport": "Galaxy S21",
+                "issues": [
+                  {
+                    "viewport": "360px",
+                    "element": "Sidebar",
+                    "issue": "Sidebar should collapse or hide on mobile devices",
+                    "severity": "warning",
+                    "suggestion": "Implement drawer/modal pattern for mobile sidebar"
+                  },
+                  {
+                    "viewport": "360px",
+                    "element": "Tables",
+                    "issue": "Tables may overflow on small screens",
+                    "severity": "critical",
+                    "suggestion": "Implement horizontal scroll wrapper or card layout for mobile"
+                  },
+                  {
+                    "viewport": "360px",
+                    "element": "Forms",
+                    "issue": "Form labels and inputs may not fit properly",
+                    "severity": "warning",
+                    "suggestion": "Use stacked layout for forms on mobile devices"
+                  }
+                ]
+              },
+              {
+                "viewport": "Galaxy Fold",
+                "issues": [
+                  {
+                    "viewport": "280px",
+                    "element": "Sidebar",
+                    "issue": "Sidebar should collapse or hide on mobile devices",
+                    "severity": "warning",
+                    "suggestion": "Implement drawer/modal pattern for mobile sidebar"
+                  },
+                  {
+                    "viewport": "280px",
+                    "element": "Tables",
+                    "issue": "Tables may overflow on small screens",
+                    "severity": "critical",
+                    "suggestion": "Implement horizontal scroll wrapper or card layout for mobile"
+                  },
+                  {
+                    "viewport": "280px",
+                    "element": "Forms",
+                    "issue": "Form labels and inputs may not fit properly",
+                    "severity": "warning",
+                    "suggestion": "Use stacked layout for forms on mobile devices"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "CSS Feature Support",
+          "passed": true,
+          "message": "5 CSS features in use",
+          "details": [
+            {
+              "name": "CSS Grid",
+              "support": {
+                "chrome": "57+",
+                "firefox": "52+",
+                "edge": "16+",
+                "safari": "10.1+"
+              }
+            },
+            {
+              "name": "CSS Flexbox",
+              "support": {
+                "chrome": "29+",
+                "firefox": "22+",
+                "edge": "12+",
+                "safari": "9+"
+              }
+            },
+            {
+              "name": "CSS Variables (Custom Properties)",
+              "support": {
+                "chrome": "49+",
+                "firefox": "31+",
+                "edge": "15+",
+                "safari": "9.1+"
+              }
+            },
+            {
+              "name": "CSS calc()",
+              "support": {
+                "chrome": "26+",
+                "firefox": "16+",
+                "edge": "12+",
+                "safari": "7+"
+              }
+            },
+            {
+              "name": "CSS gap (Flexbox)",
+              "support": {
+                "chrome": "84+",
+                "firefox": "63+",
+                "edge": "84+",
+                "safari": "14.1+"
+              }
+            }
+          ]
+        },
+        {
+          "name": "JavaScript Feature Support",
+          "passed": true,
+          "message": "10 JS features analyzed, 8 need transpilation",
+          "details": [
+            {
+              "name": "Optional Chaining (?.)",
+              "esVersion": "ES2020",
+              "support": {
+                "chrome": "80+",
+                "firefox": "74+",
+                "edge": "80+",
+                "safari": "13.1+"
+              }
+            },
+            {
+              "name": "Nullish Coalescing (??)",
+              "esVersion": "ES2020",
+              "support": {
+                "chrome": "80+",
+                "firefox": "72+",
+                "edge": "80+",
+                "safari": "13.1+"
+              }
+            },
+            {
+              "name": "Promise.allSettled",
+              "esVersion": "ES2020",
+              "support": {
+                "chrome": "76+",
+                "firefox": "71+",
+                "edge": "79+",
+                "safari": "13+"
+              }
+            },
+            {
+              "name": "String.matchAll",
+              "esVersion": "ES2020",
+              "support": {
+                "chrome": "73+",
+                "firefox": "67+",
+                "edge": "79+",
+                "safari": "13+"
+              }
+            },
+            {
+              "name": "Object.fromEntries",
+              "esVersion": "ES2019",
+              "support": {
+                "chrome": "73+",
+                "firefox": "63+",
+                "edge": "79+",
+                "safari": "12.1+"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Vue 3 Features",
+          "passed": true,
+          "message": "5 Vue 3 features checked",
+          "details": [
+            {
+              "name": "Vue 3 Composition API",
+              "supported": true,
+              "notes": "Core Vue 3 feature, fully supported"
+            },
+            {
+              "name": "Teleport Component",
+              "supported": true,
+              "notes": "Requires DOM API support"
+            },
+            {
+              "name": "Suspense Component",
+              "supported": true,
+              "notes": "Async component rendering"
+            },
+            {
+              "name": "Fragment Support",
+              "supported": true,
+              "notes": "Multiple root nodes in components"
+            },
+            {
+              "name": "Script Setup Syntax",
+              "supported": true,
+              "notes": "Compile-time feature"
+            }
+          ]
+        },
+        {
+          "name": "Element Plus Compatibility",
+          "passed": true,
+          "message": "Element Plus is compatible with modern browsers",
+          "details": [
+            "Element Plus supports all modern browsers (Chrome, Firefox, Edge, Safari)",
+            "IE11 is not supported by Element Plus",
+            "Use auto-import for better tree-shaking"
+          ]
+        },
+        {
+          "name": "Browserslist Configuration",
+          "passed": false,
+          "message": "No browserslist config found",
+          "details": [
+            "No browserslist configuration found",
+            "Add browserslist to package.json for better browser targeting"
+          ]
+        },
+        {
+          "name": "Browser Support Matrix",
+          "passed": true,
+          "message": "Full support for Chrome, Firefox, Edge, Safari latest versions",
+          "details": {
+            "chrome": {
+              "latest": "Full Support",
+              "last 2 versions": "Full Support",
+              "last 5 versions": "Full Support"
+            },
+            "firefox": {
+              "latest": "Full Support",
+              "last 2 versions": "Full Support",
+              "last 5 versions": "Full Support"
+            },
+            "edge": {
+              "latest": "Full Support",
+              "last 2 versions": "Full Support",
+              "last 5 versions": "Full Support"
+            },
+            "safari": {
+              "13": "Partial Support (some ES2020 features may need polyfills)",
+              "latest": "Full Support",
+              "last 2 versions": "Full Support",
+              "14+": "Full Support"
+            }
+          }
+        }
+      ],
+      "issues": [
+        "Tables may overflow on small screens",
+        "Tables may overflow on small screens",
+        "Tables may overflow on small screens",
+        "Tables may overflow on small screens",
+        "Tables may overflow on small screens",
+        "Tables may overflow on small screens",
+        "Tables may overflow on small screens",
+        "Tables may overflow on small screens"
+      ],
+      "recommendations": [
+        "Implement responsive sidebar for mobile devices",
+        "Add horizontal scroll wrapper for tables on mobile",
+        "Add browserslist configuration to package.json"
+      ]
+    },
+    {
+      "name": "Performance & Experience",
+      "passed": true,
+      "tests": [
+        {
+          "name": "Memory Usage",
+          "passed": true,
+          "message": "Heap: 8.98 MB",
+          "details": [
+            {
+              "name": "Heap Used",
+              "value": "8.97 MB",
+              "passed": true
+            },
+            {
+              "name": "Heap Total",
+              "value": "12.07 MB",
+              "passed": true
+            },
+            {
+              "name": "RSS",
+              "value": "71.53 MB",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "name": "Bundle Performance",
+          "passed": false,
+          "message": "3 metrics analyzed",
+          "details": [
+            {
+              "name": "Total JS Bundle Size",
+              "value": "691.16 KB",
+              "passed": false,
+              "recommendation": "Consider code splitting and lazy loading to reduce bundle size"
+            },
+            {
+              "name": "Total CSS Size",
+              "value": "171.78 KB",
+              "passed": false,
+              "recommendation": "Consider purging unused CSS styles"
+            },
+            {
+              "name": "Main Bundle Size",
+              "value": "4.71 KB",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "name": "Route Chunk Analysis",
+          "passed": true,
+          "message": "4 route chunks analyzed",
+          "details": [
+            {
+              "route": "dashboard",
+              "size": "4.33 KB",
+              "estimatedLoadTime": "4.25ms"
+            },
+            {
+              "route": "menu",
+              "size": "2.46 KB",
+              "estimatedLoadTime": "2.41ms"
+            },
+            {
+              "route": "role",
+              "size": "2.37 KB",
+              "estimatedLoadTime": "2.33ms"
+            },
+            {
+              "route": "user",
+              "size": "24.85 KB",
+              "estimatedLoadTime": "24.41ms"
+            }
+          ]
+        },
+        {
+          "name": "Code Splitting",
+          "passed": true,
+          "message": "20 chunks, 19 lazy routes",
+          "details": {
+            "chunks": 20,
+            "lazyRoutes": 19,
+            "recommendations": []
+          }
+        },
+        {
+          "name": "Load Time Estimates",
+          "passed": true,
+          "message": "34 resources analyzed",
+          "details": [
+            {
+              "resource": "index-Cjy5vPts.js",
+              "size": "4.71 KB",
+              "priority": "high"
+            },
+            {
+              "resource": "index-DovDgbsv.css",
+              "size": "5.83 KB",
+              "priority": "high"
+            },
+            {
+              "resource": "403-zoXbr06s.js",
+              "size": "657 Bytes",
+              "priority": "medium"
+            },
+            {
+              "resource": "404-CsIWZeV_.js",
+              "size": "654 Bytes",
+              "priority": "medium"
+            },
+            {
+              "resource": "arrays-BwACLMo0.js",
+              "size": "177 Bytes",
+              "priority": "medium"
+            },
+            {
+              "resource": "css-BgPyp0V7.js",
+              "size": "48.55 KB",
+              "priority": "medium"
+            },
+            {
+              "resource": "css-D8YE2REj.js",
+              "size": "89.26 KB",
+              "priority": "medium"
+            },
+            {
+              "resource": "css-DaI2JS5q.js",
+              "size": "26 Bytes",
+              "priority": "medium"
+            },
+            {
+              "resource": "css-DdKdYoVm.js",
+              "size": "30.56 KB",
+              "priority": "medium"
+            },
+            {
+              "resource": "css-DsL8OHRl.js",
+              "size": "26 Bytes",
+              "priority": "medium"
+            }
+          ]
+        },
+        {
+          "name": "Large Data Rendering",
+          "passed": true,
+          "message": "9 render tests, 0 slow renders",
+          "details": [
+            {
+              "test": "Table Render",
+              "items": 1000,
+              "time": "0.61ms",
+              "memory": "96.7 KB",
+              "passed": true
+            },
+            {
+              "test": "Table Render",
+              "items": 5000,
+              "time": "1.44ms",
+              "memory": "472.26 KB",
+              "passed": true
+            },
+            {
+              "test": "Table Render",
+              "items": 10000,
+              "time": "3.27ms",
+              "memory": "NaN undefined",
+              "passed": true
+            },
+            {
+              "test": "List Render",
+              "items": 1000,
+              "time": "0.97ms",
+              "memory": "408.77 KB",
+              "passed": true
+            },
+            {
+              "test": "List Render",
+              "items": 5000,
+              "time": "5.05ms",
+              "memory": "2.01 MB",
+              "passed": true
+            },
+            {
+              "test": "List Render",
+              "items": 10000,
+              "time": "9.56ms",
+              "memory": "NaN undefined",
+              "passed": true
+            },
+            {
+              "test": "Tree Render",
+              "items": 155,
+              "time": "0.19ms",
+              "memory": "37.15 KB",
+              "passed": true
+            },
+            {
+              "test": "Tree Render",
+              "items": 780,
+              "time": "0.29ms",
+              "memory": "181.52 KB",
+              "passed": true
+            },
+            {
+              "test": "Tree Render",
+              "items": 3905,
+              "time": "0.58ms",
+              "memory": "787.09 KB",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "name": "Virtual Scroll Analysis",
+          "passed": true,
+          "message": "Virtual scrolling recommended for datasets > 100 items",
+          "details": {
+            "recommended": true,
+            "threshold": 100,
+            "alternatives": [
+              "vue-virtual-scroller",
+              "vue-virtual-scroll-grid",
+              "Element Plus Virtual Table",
+              "Custom virtual scroll implementation"
+            ]
+          }
+        },
+        {
+          "name": "Optimization Recommendations",
+          "passed": false,
+          "message": "1 optimization suggestions",
+          "details": [
+            {
+              "category": "rendering",
+              "priority": "medium",
+              "issue": "Rendering large datasets without optimization",
+              "solution": "Consider using web workers for data processing"
+            }
+          ]
+        }
+      ],
+      "issues": [],
+      "recommendations": [
+        "Consider code splitting and lazy loading to reduce bundle size",
+        "Consider purging unused CSS styles",
+        "Consider using: vue-virtual-scroller"
+      ]
+    }
+  ],
+  "recommendations": [
+    "=== High Priority ===",
+    "Consider code splitting and lazy loading to reduce bundle size",
+    "Consider using: vue-virtual-scroller",
+    "=== Medium Priority ===",
+    "Add tests directory for better code quality",
+    "Add browserslist configuration to package.json",
+    "Consider code splitting and lazy loading to reduce bundle size",
+    "=== Low Priority ===",
+    "No manual chunk splitting configured",
+    "No rollup options configured",
+    "Implement responsive sidebar for mobile devices",
+    "Add horizontal scroll wrapper for tables on mobile",
+    "Consider purging unused CSS styles"
+  ]
+}

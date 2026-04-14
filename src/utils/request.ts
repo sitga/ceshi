@@ -7,6 +7,13 @@ import { mockService } from '@/mock/mock-service'
 
 const MOCK_ENABLED = true
 
+interface MockRequest {
+  get: <T = any>(url: string, config?: AxiosRequestConfig) => Promise<T>
+  post: <T = any>(url: string, data?: any) => Promise<T>
+  put: <T = any>(url: string, data?: any) => Promise<T>
+  delete: <T = any>(url: string) => Promise<T>
+}
+
 const service: AxiosInstance = axios.create({
   baseURL: import.meta.env.VITE_API_PREFIX || '/api',
   timeout: 15000,
@@ -64,20 +71,20 @@ service.interceptors.response.use(
   }
 )
 
-const mockRequest = {
-  get: (url: string, config?: AxiosRequestConfig) => {
-    return mockService(url, 'GET', undefined, config?.params)
+const mockRequest: MockRequest = {
+  get: <T = any>(url: string, config?: AxiosRequestConfig): Promise<T> => {
+    return mockService(url, 'GET', undefined, config?.params) as Promise<T>
   },
-  post: (url: string, data?: any) => {
-    return mockService(url, 'POST', data)
+  post: <T = any>(url: string, data?: any): Promise<T> => {
+    return mockService(url, 'POST', data) as Promise<T>
   },
-  put: (url: string, data?: any) => {
-    return mockService(url, 'PUT', data)
+  put: <T = any>(url: string, data?: any): Promise<T> => {
+    return mockService(url, 'PUT', data) as Promise<T>
   },
-  delete: (url: string) => {
-    return mockService(url, 'DELETE')
+  delete: <T = any>(url: string): Promise<T> => {
+    return mockService(url, 'DELETE') as Promise<T>
   }
 }
 
-export default MOCK_ENABLED ? mockRequest : service
+export default (MOCK_ENABLED ? mockRequest : service) as MockRequest
 

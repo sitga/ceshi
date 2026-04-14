@@ -50,7 +50,7 @@
 <script setup lang="ts">
 import { getRoleList } from '@/api/role'
 
-const roleList = ref([])
+const roleList = ref<any[]>([])
 const dialogVisible = ref(false)
 
 onMounted(async () => {
