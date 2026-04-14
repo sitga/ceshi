@@ -10,6 +10,7 @@ import { viteMockServe } from 'vite-plugin-mock'
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd())
   return {
+
     plugins: [
       vue(),
       UnoCSS(),
