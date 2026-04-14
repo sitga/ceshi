@@ -7,8 +7,6 @@
     "paths": {
       "@/*": ["src/*"]
     },
-
-    /* Linting */
     "noUnusedLocals": false,
     "noUnusedParameters": false,
     "erasableSyntaxOnly": true,
