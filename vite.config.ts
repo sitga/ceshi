@@ -54,6 +54,18 @@ export default defineConfig(({ mode }) => {
           additionalData: `@use "@/styles/variables.scss" as *;`
         }
       }
+    },
+    test: {
+      globals: true,
+      environment: 'happy-dom',
+      include: ['tests/**/*.{test,spec}.ts'],
+      alias: {
+        '@': resolve(__dirname, 'src')
+      },
+      setupFiles: ['tests/setup.ts'],
+      coverage: {
+        reporter: ['text', 'json', 'html']
+      }
     }
   }
 })
