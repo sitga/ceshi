@@ -26,7 +26,7 @@ export const useUserStore = defineStore('user', {
 
     async getUserInfo() {
       const res = await getUserInfo()
-      this.userInfo = res
+      this.userInfo = res as UserInfo
       return res
     },
 

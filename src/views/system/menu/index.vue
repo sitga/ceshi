@@ -49,18 +49,27 @@
 <script setup lang="ts">
 import { getMenuList } from '@/api/menu'
 
-const menuList = ref([])
+interface MenuItem {
+  id: number
+  name: string
+  path: string
+  icon: string
+  parentId: number
+  children?: MenuItem[]
+}
+
+const menuList = ref<MenuItem[]>([])
 const dialogVisible = ref(false)
 
-const buildTree = (data: any[]) => {
-  const map: Record<number, any> = {}
-  const tree: any[] = []
+const buildTree = (data: MenuItem[]): MenuItem[] => {
+  const map: Record<number, MenuItem> = {}
+  const tree: MenuItem[] = []
   data.forEach(item => (map[item.id] = { ...item, children: [] }))
   data.forEach(item => {
     if (item.parentId === 0) {
       tree.push(map[item.id])
     } else if (map[item.parentId]) {
-      map[item.parentId].children.push(map[item.id])
+      map[item.parentId].children!.push(map[item.id])
     }
   })
   return tree

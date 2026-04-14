@@ -78,13 +78,14 @@
 <script setup lang="ts">
 import { getUserList, createUser, updateUser, deleteUser } from '@/api/user'
 import type { FormInstance, FormRules } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
 
 const formRef = ref<FormInstance>()
 const loading = ref(false)
 const submitLoading = ref(false)
 const dialogVisible = ref(false)
 const isEdit = ref(false)
-const tableData = ref([])
+const tableData = ref<any[]>([])
 const total = ref(0)
 
 const query = reactive({
@@ -94,7 +95,7 @@ const query = reactive({
 })
 
 const form = reactive({
-  id: null,
+  id: null as number | null,
   username: '',
   nickname: '',
   email: '',

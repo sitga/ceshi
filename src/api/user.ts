@@ -11,26 +11,26 @@ interface LoginResult {
   userInfo: UserInfo
 }
 
-export const login = (data: LoginData) => {
-  return request.post<any, LoginResult>('/login', data)
+export const login = (data: LoginData): Promise<LoginResult> => {
+  return request.post<LoginResult>('/login', data)
 }
 
-export const getUserInfo = () => {
-  return request.get<any, UserInfo>('/user/info')
+export const getUserInfo = (): Promise<UserInfo> => {
+  return request.get<UserInfo>('/user/info')
 }
 
-export const getUserList = (params: PageQuery & { keyword?: string }) => {
-  return request.get<any, PageResult<any>>('/user/list', { params })
+export const getUserList = (params: PageQuery & { keyword?: string }): Promise<PageResult<any>> => {
+  return request.get<PageResult<any>>('/user/list', { params })
 }
 
-export const createUser = (data: any) => {
-  return request.post('/user', data)
+export const createUser = (data: any): Promise<void> => {
+  return request.post<void>('/user', data)
 }
 
-export const updateUser = (id: number, data: any) => {
-  return request.put(`/user/${id}`, data)
+export const updateUser = (id: number, data: any): Promise<void> => {
+  return request.put<void>(`/user/${id}`, data)
 }
 
-export const deleteUser = (id: number) => {
-  return request.delete(`/user/${id}`)
+export const deleteUser = (id: number): Promise<void> => {
+  return request.delete<void>(`/user/${id}`)
 }

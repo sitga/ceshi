@@ -1,17 +1,25 @@
 import request from '@/utils/request'
 
-export const getMenuList = () => {
-  return request.get<any, any[]>('/menu/list')
+interface MenuItem {
+  id: number
+  name: string
+  path: string
+  icon: string
+  parentId: number
 }
 
-export const createMenu = (data: any) => {
-  return request.post('/menu', data)
+export const getMenuList = (): Promise<MenuItem[]> => {
+  return request.get<MenuItem[]>('/menu/list')
 }
 
-export const updateMenu = (id: number, data: any) => {
-  return request.put(`/menu/${id}`, data)
+export const createMenu = (data: any): Promise<void> => {
+  return request.post<void>('/menu', data)
 }
 
-export const deleteMenu = (id: number) => {
-  return request.delete(`/menu/${id}`)
+export const updateMenu = (id: number, data: any): Promise<void> => {
+  return request.put<void>(`/menu/${id}`, data)
+}
+
+export const deleteMenu = (id: number): Promise<void> => {
+  return request.delete<void>(`/menu/${id}`)
 }

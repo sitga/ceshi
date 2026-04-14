@@ -1,5 +1,12 @@
 import request from '@/utils/request'
 
-export const getStatistics = () => {
-  return request.get<any, any>('/dashboard/statistics')
+interface Statistics {
+  userCount: number
+  orderCount: number
+  salesAmount: number
+  visitCount: number
+}
+
+export const getStatistics = (): Promise<Statistics> => {
+  return request.get<Statistics>('/dashboard/statistics')
 }

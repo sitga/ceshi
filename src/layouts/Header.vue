@@ -70,7 +70,7 @@ const toggleTheme = () => {
   settingsStore.updateSettings({ theme: settingsStore.theme === 'light' ? 'dark' : 'light' })
 }
 
-const changeSize = (val: string) => {
+const changeSize = (val: 'small' | 'default' | 'large') => {
   settingsStore.updateSettings({ size: val })
 }
 
